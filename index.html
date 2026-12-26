@@ -118,8 +118,9 @@ footer{padding:20px 14px 24px;color:var(--dim);font-size:13px;text-align:center}
 </div></div>
 
 <script>{
-const Q=new URLSearchParams(location.search),K=Q.get('k')||'';
-const URL_=window.__TEST_URL||(/^[\w-]{20,200}$/.test(K)?'https://script.google.com/macros/s/'+K+'/exec':'');
+const Q=new URLSearchParams(location.search),MY='AKfycbzShtcD_W3QG4NU6o8tytoUQ-vZwBn21hvMq9naIE1ElCpH9NfrUnn-L-Q8vaLuVlvM'; // 클릭기록 스프레드시트 연결값
+const K=/^[\w-]{20,200}$/.test(Q.get('k')||'')?Q.get('k'):MY;
+const URL_=window.__TEST_URL||'https://script.google.com/macros/s/'+K+'/exec';
 const $=i=>document.getElementById(i);
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const id=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,'0')).join('');
